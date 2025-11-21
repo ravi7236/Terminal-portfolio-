@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MANAS RAO // Systems & Code Portfolio</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons for aesthetic vectors -->
+    <script type="module" src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        /* --- CORE TERMINAL THEME STYLES --- */
+        @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;600&display=swap');
+        
+        body {
+            font-family: 'Roboto Mono', monospace;
+            background-color: #1a1a1a; /* Dark background */
+            color: #a2e88a; /* Terminal green text */
+            padding: 20px;
+            text-shadow: 0 0 5px rgba(162, 232, 138, 0.4); /* Subtle green glow */
+        }
+        
+        .terminal-window {
+            background-color: #1e2d3d; /* Deeper blue-gray for the window */
+            border: 1px solid #009688;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0, 150, 136, 0.3);
+            padding: 2rem 1.5rem;
+            min-height: 80vh;
+        }
+
+        /* Command Prompt Cursor Simulation */
+        .typing-cursor {
+            display: inline-block;
+            width: 8px;
+            height: 1.2em;
+            background-color: #a2e88a;
+            margin-left: 5px;
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Scannable Sections */
+        .cli-section {
+            margin-top: 3rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(162, 232, 138, 0.2);
+        }
+        
+        /* Custom Button */
+        .cli-btn {
+            background-color: transparent;
+            border: 1px solid #009688;
+            color: #a2e88a;
+            transition: all 0.2s;
+        }
+        .cli-btn:hover {
+            background-color: rgba(0, 150, 136, 0.1);
+            color: #fff;
+            box-shadow: 0 0 10px rgba(0, 150, 136, 0.6);
+        }
+
+        /* Skill Bar */
+        .progress-bar {
+            height: 6px;
+            background-color: #2e3d4f; /* Darker bar */
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 4px;
+        }
+        .progress-fill {
+            background: linear-gradient(90deg, #009688, #a2e88a); 
+            height: 100%;
+            border-radius: 3px;
+            width: 0%; 
+            transition: width 1.5s ease-out; 
+        }
+    </style>
+</head>
+<body class="antialiased">
+    
+    <div class="max-w-6xl mx-auto terminal-window">
+
+        <!-- HEADER - TERMINAL PROMPT & TYPING EFFECT -->
+        <header class="text-lg font-mono mb-6">
+            <span class="text-red-400">USER@MANAS-SYSTEM:</span><span class="text-white">~$</span> 
+            <span id="typing-output" class="text-white"></span><span class="typing-cursor"></span>
+        </header>
+
+        <!-- DATA CARD - QUICK REFERENCE SUMMARY -->
+        <section class="mb-8 p-4 cli-section border-t-2 border-[#a2e88a]">
+            <p class="text-xl font-bold mb-2 text-[#00bcd4]">// DATA_CARD: EXECUTIVE SUMMARY</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                <div>
+                    <span class="text-gray-400">ROLE:</span> <span class="text-white">Software Developer</span>
+                </div>
+                <div>
+                    <span class="text-gray-400">DOMAIN:</span> <span class="text-white">Systems, Embedded, Low-Latency</span>
+                </div>
+                <div>
+                    <span class="text-gray-400">KEY_LANG:</span> <span class="text-white">C++ / Python</span>
+                </div>
+                <div>
+                    <span class="text-gray-400">HIGHLIGHT:</span> <span class="text-white">Sub-Millisecond Latency</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT ME (cat ABOUT_ME.txt) -->
+        <section id="bio" class="cli-section">
+            <h2 class="text-white text-2xl font-semibold mb-4">
+                <span class="text-red-400">USER@MANAS-SYSTEM:</span><span class="text-white">~$</span> 
+                <span class="text-[#a2e88a]">cat ABOUT_MANAS.txt</span>
+            </h2>
+            <p class="text-base leading-relaxed text-gray-300">
+                Manas Kumar Rao is an adaptive and results-oriented Software Developer with a robust foundation in performance engineering. Specializing in C++ and Python, I excel at developing reliable, low-latency solutions for systems and embedded environments. My experience combines disciplined data handling (99.5% accuracy) with practical problem-solving, focused on optimizing operational efficiency and system throughput. I am actively seeking roles where my technical acumen in systems programming and architectural insights can drive innovation.
+            </p>
+        </section>
+
+        <!-- TECHNICAL STACK (grep -r 'TECH_FOCUS') -->
+        <section id="tech_stack" class="cli-section">
+            <h2 class="text-white text-2xl font-semibold mb-4">
+                <span class="text-red-400">USER@MANAS-SYSTEM:</span><span class="text-white">~$</span> 
+                <span class="text-[#a2e88a]">grep -r 'TECH_FOCUS' ./src/modules</span>
+            </h2>
+            <div class="space-y-4">
+                <div class="text-sm">
+                    <span class="text-[#00bcd4]">Module: Core::Language</span>
+                    <div class="flex flex-wrap gap-2 mt-1">
+                        <span class="bg-blue-900/40 text-blue-300 text-xs px-3 py-1 rounded-full border border-blue-700">C++ (OOP/STL)</span>
+                        <span class="bg-green-900/40 text-green-300 text-xs px-3 py-1 rounded-full border border-green-700">Python (Scripting/DAQ)</span>
+                        <span class="bg-yellow-900/40 text-yellow-300 text-xs px-3 py-1 rounded-full border border-yellow-700">Shell Scripting (Linux)</span>
+                    </div>
+                </div>
+                <div class="text-sm">
+                    <span class="text-[#00bcd4]">Module: Architecture::Tools</span>
+                    <div class="flex flex-wrap gap-2 mt-1">
+                        <span class="bg-purple-900/40 text-purple-300 text-xs px-3 py-1 rounded-full border border-purple-700">Git/Version Control</span>
+                        <span class="bg-purple-900/40 text-purple-300 text-xs px-3 py-1 rounded-full border border-purple-700">GDB Debugger</span>
+                        <span class="bg-purple-900/40 text-purple-300 text-xs px-3 py-1 rounded-full border border-purple-700">Data Structures</span>
+                        <span class="bg-purple-900/40 text-purple-300 text-xs px-3 py-1 rounded-full border border-purple-700">Linux Environment</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS (ls -l PROJECTS/) -->
+        <section id="projects" class="cli-section">
+            <h2 class="text-white text-2xl font-semibold mb-4">
+                <span class="text-red-400">USER@MANAS-SYSTEM:</span><span class="text-white">~$</span> 
+                <span class="text-[#a2e88a]">ls -l PROJECTS/</span>
+            </h2>
+            <div class="space-y-8">
+                <!-- Project 1 -->
+                <div class="border-b border-dashed border-gray-700 pb-4">
+                    <p class="text-[#00bcd4] text-lg font-medium flex items-center mb-1">
+                        <i data-lucide="microchip" class="w-4 h-4 mr-2"></i> embedded_comm_simulator.cpp
+                    </p>
+                    <p class="text-gray-400 text-sm mb-2">Architectural Focus: Low-Latency, Concurrency, Zero-Copy Design</p>
+                    <ul class="list-disc ml-5 text-gray-300 text-sm space-y-1">
+                        <li>Engineered a C++ simulator using **Zero-Copy Architecture** principles to minimize data movement overhead.</li>
+                        <li>Achieved verified **sub-millisecond data handling latency**, demonstrating expertise in performance optimization critical for embedded systems.</li>
+                        <li>Applied advanced data structures (e.g., ring buffers) and thread management for real-time throughput.</li>
+                    </ul>
+                </div>
+                <!-- Project 2 -->
+                <div class="border-b border-dashed border-gray-700 pb-4">
+                    <p class="text-[#00bcd4] text-lg font-medium flex items-center mb-1">
+                        <i data-lucide="gauge" class="w-4 h-4 mr-2"></i> instrument_daq_automation.py
+                    </p>
+                    <p class="text-gray-400 text-sm mb-2">Focus: Data Acquisition, Python Scripting, Operational Efficiency</p>
+                    <ul class="list-disc ml-5 text-gray-300 text-sm space-y-1">
+                        <li>Developed Python automation scripts to interface with industrial instruments for standardized data logging during calibration.</li>
+                        <li>Reduced manual data entry time by **30%** per calibration cycle and significantly improved data fidelity.</li>
+                        <li>Ensured all recorded data met strict quality assurance protocols.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS (echo $SKILLS) -->
+        <section id="skills" class="cli-section">
+            <h2 class="text-white text-2xl font-semibold mb-4">
+                <span class="text-red-400">USER@MANAS-SYSTEM:</span><span class="text-white">~$</span> 
+                <span class="text-[#a2e88a]">echo $SKILLS_MATRIX</span>
+            </h2>
+            <div class="space-y-6">
+                <!-- Skill Item -->
+                <div data-skill-level="90">
+                    <p class="text-sm font-medium text-white flex justify-between items-center">
+                        <span>Systems Programming & C++</span>
+                        <span class="text-xs text-[#00bcd4] font-mono">90%</span>
+                    </p>
+                    <div class="progress-bar"><div class="progress-fill"></div></div>
+                </div>
+                <!-- Skill Item -->
+                <div data-skill-level="85">
+                    <p class="text-sm font-medium text-white flex justify-between items-center">
+                        <span>Problem Solving & Algorithms</span>
+                        <span class="text-xs text-[#00bcd4] font-mono">85%</span>
+                    </p>
+                    <div class="progress-bar"><div class="progress-fill"></div></div>
+                </div>
+                <!-- Skill Item -->
+                <div data-skill-level="75">
+                    <p class="text-sm font-medium text-white flex justify-between items-center">
+                        <span>Automation & Data Handling (Python)</span>
+                        <span class="text-xs text-[#00bcd4] font-mono">75%</span>
+                    </p>
+                    <div class="progress-bar"><div class="progress-fill"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER - Interactive Prompt -->
+        <footer class="cli-section mt-12 text-sm">
+            <p class="text-red-400">MANAS_SYSTEM_LOG:</p>
+            <p class="text-gray-400">Last updated: <span id="liveDate" class="text-[#a2e88a]">Initializing...</span></p>
+            <p class="text-gray-400">For contact info, run: <button id="copy-contact-btn" class="cli-btn px-2 py-0.5 rounded text-xs font-mono">./CONTACT.sh</button></p>
+        </footer>
+
+    </div>
+
+    <!-- JAVASCRIPT FOR INTERACTIVITY -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            
+            // --- 1. Typing Effect in Header ---
+            const textToType = './run_manas_portfolio.sh';
+            const outputElement = document.getElementById('typing-output');
+            let i = 0;
+
+            function typeWriter() {
+                if (i < textToType.length) {
+                    outputElement.textContent += textToType.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 70); // Typing speed
+                }
+            }
+            typeWriter();
+
+            // --- 2. Live Date and Clock ---
+            const dateSpan = document.getElementById('liveDate');
+            function updateLiveDate() {
+                const now = new Date();
+                const options = { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Asia/Kolkata', timeZoneName: 'short' };
+                dateSpan.textContent = now.toLocaleDateString('en-US', options);
+            }
+            updateLiveDate();
+            setInterval(updateLiveDate, 1000);
+
+            // --- 3. Skill Bar Animation ---
+            const skillItems = document.querySelectorAll('#skills div[data-skill-level]');
+            skillItems.forEach(item => {
+                const level = item.getAttribute('data-skill-level');
+                const fill = item.querySelector('.progress-fill');
+                setTimeout(() => {
+                    fill.style.width = level + '%';
+                }, 500); // Slight delay after typing animation finishes
+            });
+
+            // --- 4. Contact Copy Functionality (CLI Button) ---
+            document.getElementById('copy-contact-btn').addEventListener('click', () => {
+                const contactString = `Email: manasdev2260@gmail.com\nPhone: 9214577991\nLocation: Lucknow, India`;
+                
+                // Using document.execCommand('copy') for better compatibility
+                const tempTextArea = document.createElement('textarea');
+                tempTextArea.value = contactString;
+                tempTextArea.style.position = 'fixed'; 
+                document.body.appendChild(tempTextArea);
+                tempTextArea.focus();
+                tempTextArea.select();
+
+                const btn = document.getElementById('copy-contact-btn');
+                const originalText = btn.innerHTML;
+
+                try {
+                    document.execCommand('copy');
+                    
+                    // Visual feedback in the terminal style
+                    btn.innerHTML = '<span class="text-green-400">echo "CONTACT_INFO_COPIED"</span>';
+                    setTimeout(() => {
+                        btn.innerHTML = originalText;
+                    }, 3000);
+
+                } catch (err) {
+                    console.error('Copy failed: ', err);
+                } finally {
+                    document.body.removeChild(tempTextArea);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
